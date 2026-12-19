@@ -1,6 +1,6 @@
 # Fepost Analytics
 
-## Sistem Analizi Dersi ve Turkcell Geleceği Yazanlar Veri Bilimi Projesi
+## Sistem Analizi ve Tasarımı Dersi ve Turkcell Geleceği Yazanlar Veri Bilimi Projesi
 
 Fepost Analytics, restoran ve kafelerin geçmiş satış kayıtlarını inceleyip gelecek yedi günlük ürün talebini tahmin eden web uygulamasıdır. Fepost Online adisyon yazılımındaki gerçek satış kayıtlarına entegre edilebilecek bir veri bilimi modülü olarak geliştirilmiştir. Okul sunumu için bağımsız çalışır ve kurgusal bir veri seti içerir.
 
