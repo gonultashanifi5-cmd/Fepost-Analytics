@@ -86,7 +86,7 @@ Bu örnekte geçen hafta yöntemi MAE ölçütünde küçük farkla daha iyi son
 
 ## Kurulum
 
-Python 3.12 kullanarak proje klasöründe aşağıdaki komutları çalıştırın.
+Python 3.12–3.14 kullanarak proje klasöründe aşağıdaki komutları çalıştırın.
 
 ```powershell
 python -m venv .venv
@@ -96,7 +96,7 @@ python -m venv .venv
 
 Uygulamayı http://127.0.0.1:8000 adresinde açın. Örnek veri otomatik yüklenir. CSV indirme düğmesiyle örnek biçime erişebilir ve kendi verinizi yükleyebilirsiniz.
 
-Windows kullanıcıları Python 3.12 kuruluysa Baslat.bat dosyasına çift tıklayarak gerekli bağımlılıkları kurabilir ve paneli açabilir.
+Windows kullanıcıları Python 3.12–3.14 kuruluysa Baslat.bat dosyasına çift tıklayarak gerekli bağımlılıkları kurabilir ve paneli açabilir.
 
 Testleri çalıştırmak için: python -m unittest test_analytics.py
 
