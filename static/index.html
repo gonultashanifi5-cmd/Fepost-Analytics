@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fepost Analytics — Satış ve Talep Tahmini</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="header"><div class="brand"><strong>Fepost</strong><span>analytics</span></div><nav aria-label="Sayfa bölümleri"><a href="#sales">Satış analizi</a><a href="#forecast">Talep tahmini</a><a href="#quality">Veri kalitesi</a></nav><span id="source" class="source">Veri yükleniyor</span></header>
+  <main>
+    <section class="intro"><div><h1>Satış ve talep tahmini</h1><p>Restoran ve kafe satış kayıtlarını inceleyin, gelecek yedi günlük ürün talebini tahmin edin.</p></div><a class="secondary" href="/sample.csv" download>Örnek CSV indir</a></section>
+    <section class="controls" aria-label="Veri seçimi">
+      <div class="control-group"><label for="file">Satış veri seti</label><div class="file-row"><input id="file" type="file" accept=".csv,text/csv"><button id="demo" class="secondary">Örnek veri kullan</button></div></div>
+      <div class="control-group product-control"><label for="product">Tahmin edilecek ürün</label><select id="product"><option value="">Tüm ürünler</option></select></div>
+    </section>
+    <p id="status" role="status" class="status"></p><p id="error" role="alert" class="error" hidden></p>
+    <div id="content" hidden>
+      <section id="sales" class="section"><div class="section-head"><div><h2>Satış özeti</h2><p id="period"></p></div></div>
+        <div class="kpis"><article class="metric primary-metric"><span>Toplam ciro</span><strong id="revenue">—</strong></article><article class="metric"><span>Satılan ürün</span><strong id="quantity">—</strong></article><article class="metric"><span>Günlük ortalama</span><strong id="daily-average">—</strong></article><article class="metric"><span>Veri kapsamı</span><strong id="days">—</strong><small id="product-count"></small></article></div>
+        <div class="two-column"><article class="panel"><div class="panel-title"><div><h3>Son 30 günün cirosu</h3><p>Günlük toplam satış tutarı</p></div><span class="legend"><i></i> Ciro</span></div><div id="revenue-chart" class="chart"></div></article><article class="panel"><div class="panel-title"><div><h3>En çok satılan ürünler</h3><p>Satılan toplam adet</p></div></div><div id="products" class="rank-list"></div></article></div>
+        <article class="panel weekday-panel"><div class="panel-title"><div><h3>Haftanın günlerine göre ortalama satış</h3><p>İşletmenin talep yoğunluğu</p></div></div><div id="weekdays" class="weekday-grid"></div></article>
+      </section>
+      <section id="forecast" class="section forecast-section"><div class="section-head"><div><h2>7 günlük talep tahmini</h2><p id="forecast-subtitle">Makine öğrenmesiyle satış adedi tahmini</p></div><span class="model-pill">2 yöntem</span></div>
+        <div id="forecast-empty" class="panel empty" hidden></div>
+        <div id="forecast-content">
+          <div class="two-column forecast-grid"><article class="panel"><div class="panel-title"><div><h3>Önümüzdeki yedi gün</h3><p id="winner"></p></div><span class="legend"><i></i> Tahmin</span></div><div id="future-chart" class="chart forecast-chart"></div><div class="forecast-total"><span>Öngörülen toplam talep</span><strong id="forecast-total"></strong></div><div class="table-scroll"><table><thead><tr><th>Gün</th><th>Random Forest</th><th>Geçen hafta</th><th>Seçilen</th></tr></thead><tbody id="future-table"></tbody></table></div></article>
+            <article class="panel"><div class="panel-title"><div><h3>Model performansı</h3><p>Son 14 gün üzerinde zamana göre test</p></div></div><div class="score-table"><div><span></span><span>MAE</span><span>RMSE</span></div><div><strong>Random Forest</strong><strong id="rf-mae">—</strong><span id="rf-rmse">—</span></div><div><strong>Geçen hafta modeli</strong><strong id="base-mae">—</strong><span id="base-rmse">—</span></div></div><p class="note">MAE tahmin başına ortalama adet hatasını gösterir. Daha küçük değer daha iyidir. Her iki yöntem aynı test günlerinde değerlendirilir.</p><div id="training" class="training"></div></article></div>
+          <div class="two-column"><article class="panel"><div class="panel-title"><div><h3>Gerçekleşen ve tahmin edilen satış</h3><p>Son 14 günlük karşılaştırma</p></div></div><div class="table-scroll"><table><thead><tr><th>Gün</th><th>Gerçek</th><th>Random Forest</th><th>Geçen hafta</th></tr></thead><tbody id="holdout"></tbody></table></div></article><article class="panel"><div class="panel-title"><div><h3>Tahmini etkileyen değişkenler</h3><p>Random Forest özellik önemleri</p></div></div><div id="importance" class="rank-list"></div></article></div>
+        </div>
+      </section>
+      <section id="quality" class="section"><div class="section-head"><div><h2>Veri kalitesi</h2><p>Ön işleme sonrasında kullanılan kayıtlar</p></div></div><div class="panel quality-panel"><div id="quality-summary" class="quality-summary"></div><p id="missing-note" class="note"></p><p class="note">Tekrarlanan aynı kayıtlar kaldırılır. Aynı satış kimliğiyle farklı kayıtlar ve geçersiz tarih, adet veya fiyatlar analiz dışında tutulur.</p></div></section>
+    </div>
+  </main>
+  <footer>Fepost Analytics <span>·</span> Sistem Analizi ve Turkcell Geleceği Yazanlar Veri Bilimi</footer>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
