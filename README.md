@@ -35,10 +35,10 @@ flowchart LR
 
 ## Kullanılan teknolojiler
 
-- Python ve Tkinter. Windows masaüstü uygulaması.
+- Python ve PySide6 (Qt). Windows masaüstü uygulaması.
 - Pandas ve NumPy. Veri temizleme, birleştirme, özetleme ve sayısal işlemler.
 - Scikit-learn. Random Forest Regressor ve hata ölçütleri.
-- Tkinter Canvas ve ttk. Satış grafikleri, filtreler ve analiz tabloları.
+- Qt Widgets ve QPainter. Satış grafikleri, filtreler ve analiz tabloları.
 - GitHub. Proje kaynaklarının paylaşılması ve dokümantasyon.
 
 ## Veri seti
@@ -102,7 +102,11 @@ Testleri çalıştırmak için: python -m unittest test_analytics.py
 
 ## Masaüstü ekranları
 
-Uygulamada Satış analizi, Talep tahmini ve Veri kalitesi ve model testi sekmeleri bulunur.
+![Genel bakış](screenshots/dashboard.png)
+
+![Talep tahmini](screenshots/forecast.png)
+
+![Veri kalitesi](screenshots/quality.png)
 
 EXE oluşturmak için proje klasöründe `python -m pip install pyinstaller` ve `python -m PyInstaller --onefile --windowed --name Fepost-Analytics --add-data "data;data" run.py` komutlarını çalıştırın. Dosya `dist/Fepost-Analytics.exe` konumunda oluşur.
 
@@ -110,7 +114,7 @@ EXE oluşturmak için proje klasöründe `python -m pip install pyinstaller` ve 
 
 | Dosya | Görevi |
 | --- | --- |
-| desktop.py | Tkinter masaüstü arayüzü |
+| desktop.py | Qt masaüstü arayüzü |
 | run.py | Masaüstü uygulamasını başlatır |
 | app.py | İlk prototipin FastAPI giriş noktası |
 | analytics.py | Veri ön işleme, analiz, özellik üretimi ve tahmin |
