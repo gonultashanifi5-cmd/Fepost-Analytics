@@ -2,7 +2,7 @@
 
 ## Sistem Analizi ve Tasarımı Dersi ve Turkcell Geleceği Yazanlar Veri Bilimi Projesi
 
-Fepost Analytics, restoran ve kafelerin geçmiş satış kayıtlarını inceleyip gelecek yedi günlük ürün talebini tahmin eden web uygulamasıdır. Fepost Online adisyon yazılımındaki gerçek satış kayıtlarına entegre edilebilecek bir veri bilimi modülü olarak geliştirilmiştir. Okul sunumu için bağımsız çalışır ve kurgusal bir veri seti içerir.
+Fepost Analytics, restoran ve kafelerin geçmiş satış kayıtlarını inceleyip gelecek yedi günlük ürün talebini tahmin eden Windows masaüstü uygulamasıdır. Fepost Online adisyon yazılımındaki gerçek satış kayıtlarına entegre edilebilecek bir veri bilimi modülü olarak geliştirilmiştir. Okul sunumu için bağımsız çalışır ve kurgusal bir veri seti içerir.
 
 ## Problem ve sistem analizi
 
@@ -20,7 +20,7 @@ Restoran ve kafe yöneticileri günlük satış miktarlarını, yoğun günleri 
 
 ### Kullanıcı ve akış
 
-İşletme yöneticisi satış dosyasını yükler. Sunucu dosyayı kontrol eder, geçerli verileri Pandas ile hazırlar, satış göstergelerini hesaplar ve seçilen ürünün talebini tahmin eder. Web paneli sonuçları gösterir. Örnek veriler ve sonuçlar tarayıcıdan incelenebilir.
+İşletme yöneticisi satış dosyasını yükler. Uygulama dosyayı kontrol eder, geçerli verileri Pandas ile hazırlar, satış göstergelerini hesaplar ve seçilen ürünün talebini tahmin eder. Masaüstü paneli sonuçları gösterir. Örnek veriler ve sonuçlar uygulamanın sekmelerinden incelenebilir.
 
 ```mermaid
 flowchart LR
@@ -29,16 +29,16 @@ flowchart LR
     C --> D[Satış analizi]
     C --> E[Random Forest ve haftalık yöntem]
     E --> F[Model değerlendirme]
-    D --> G[Web paneli]
+    D --> G[Masaüstü paneli]
     F --> G
 ```
 
 ## Kullanılan teknolojiler
 
-- Python, FastAPI ve Uvicorn. Web uygulaması ve API.
+- Python ve Tkinter. Windows masaüstü uygulaması.
 - Pandas ve NumPy. Veri temizleme, birleştirme, özetleme ve sayısal işlemler.
 - Scikit-learn. Random Forest Regressor ve hata ölçütleri.
-- HTML, CSS ve JavaScript. İnteraktif, mobil uyumlu yönetim paneli.
+- Tkinter Canvas ve ttk. Satış grafikleri, filtreler ve analiz tabloları.
 - GitHub. Proje kaynaklarının paylaşılması ve dokümantasyon.
 
 ## Veri seti
@@ -91,35 +91,37 @@ Python 3.12–3.14 kullanarak proje klasöründe aşağıdaki komutları çalı�
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe run.py
 ```
 
-Uygulamayı http://127.0.0.1:8000 adresinde açın. Örnek veri otomatik yüklenir. CSV indirme düğmesiyle örnek biçime erişebilir ve kendi verinizi yükleyebilirsiniz.
+Uygulama kendi masaüstü penceresinde açılır. Örnek veri otomatik yüklenir. Örnek CSV kaydet düğmesiyle örnek biçime erişebilir ve kendi verinizi yükleyebilirsiniz.
 
 Windows kullanıcıları Python 3.12–3.14 kuruluysa Baslat.bat dosyasına çift tıklayarak gerekli bağımlılıkları kurabilir ve paneli açabilir.
 
 Testleri çalıştırmak için: python -m unittest test_analytics.py
 
-## Uygulama ekranları
+## Masaüstü ekranları
 
-![Satış ve talep tahmini paneli](screenshots/dashboard.png)
+Uygulamada Satış analizi, Talep tahmini ve Veri kalitesi ve model testi sekmeleri bulunur.
 
-![Filtre kahve talep tahmini ve model karşılaştırması](screenshots/forecast.png)
+EXE oluşturmak için proje klasöründe `python -m pip install pyinstaller` ve `python -m PyInstaller --onefile --windowed --name Fepost-Analytics --add-data "data;data" run.py` komutlarını çalıştırın. Dosya `dist/Fepost-Analytics.exe` konumunda oluşur.
 
 ## Proje yapısı
 
 | Dosya | Görevi |
 | --- | --- |
-| app.py | FastAPI giriş noktası ve analiz uçları |
+| desktop.py | Tkinter masaüstü arayüzü |
+| run.py | Masaüstü uygulamasını başlatır |
+| app.py | İlk prototipin FastAPI giriş noktası |
 | analytics.py | Veri ön işleme, analiz, özellik üretimi ve tahmin |
 | generate_demo.py | Tekrar üretilebilir kurgusal veri |
 | data/demo_sales.csv | Örnek satış kayıtları |
-| static/ | Web arayüzü, stil ve etkileşimler |
+| static/ | İlk web prototipinin arayüzü |
 | requirements.txt | Python bağımlılıkları |
 
 ## CRISP-DM proje döngüsü
 
-İş anlayışı aşamasında restoranın talep planlama sorusu belirlenmiştir. Veriyi anlama aşamasında sütunlar, satış dağılımları ve veri kalitesi incelenmiştir. Hazırlama aşamasında hatalı kayıtlar temizlenmiş ve günlük satış özellikleri oluşturulmuştur. Modelleme aşamasında Random Forest eğitilmiş, değerlendirme aşamasında geçmiş test döneminde hatalar karşılaştırılmıştır. Kullanıma alma aşamasında model web uygulamasına eklenmiştir.
+İş anlayışı aşamasında restoranın talep planlama sorusu belirlenmiştir. Veriyi anlama aşamasında sütunlar, satış dağılımları ve veri kalitesi incelenmiştir. Hazırlama aşamasında hatalı kayıtlar temizlenmiş ve günlük satış özellikleri oluşturulmuştur. Modelleme aşamasında Random Forest eğitilmiş, değerlendirme aşamasında geçmiş test döneminde hatalar karşılaştırılmıştır. Kullanıma alma aşamasında model masaüstü uygulamasına eklenmiştir.
 
 ## Sonuç
 
